@@ -1,0 +1,5 @@
+# runtime log written next to the script
+claude-notify.log
+
+# transient test marker
+.testpid
