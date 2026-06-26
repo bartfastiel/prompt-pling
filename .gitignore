@@ -1,5 +1,5 @@
 # runtime log written next to the script
-claude-notify.log
+prompt-pling.log
 
 # transient test marker
 .testpid

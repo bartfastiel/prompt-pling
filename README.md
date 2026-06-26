@@ -1,10 +1,11 @@
-# claude-code-notify
+# prompt-pling
 
 A tiny Windows background tool that **plays a custom sound and flashes the window**
-the moment a [Claude Code](https://claude.com/claude-code) session running in **Git Bash
-(mintty)** finishes thinking and starts **waiting for your input**.
+the moment a coding-agent CLI session running in **Git Bash (mintty)** finishes
+thinking and starts **waiting for your input**. It is built and tested against
+[Claude Code](https://claude.com/claude-code), whose terminal-title signalling it reads.
 
-If you run several Claude Code sessions side by side, you can't watch them all. This
+If you run several agent sessions side by side, you can't watch them all. This
 watcher pings you — with a distinctive sound you won't confuse with any other Windows
 notification — exactly when one of them needs you, and flashes its taskbar button so
 you know *which* one.
@@ -19,12 +20,12 @@ Claude Code sets the terminal window title's **first character** to signal its s
 |---|---|---|
 | `✳` (U+2733, eight-spoked asterisk) | **waiting for your input** | **pling + flash** |
 | `⠂ ⠐ ⠠ …` (U+2800–U+28FF braille) | busy / working (animated spinner) | ignore |
-| anything else | no Claude session in that window | ignore |
+| anything else | no agent session in that window | ignore |
 
-`claude-notify.ps1` polls every 700 ms over all `mintty.exe` windows. When a window
+`prompt-pling.ps1` polls every 700 ms over all `mintty.exe` windows. When a window
 *transitions* from any non-waiting state into the waiting state, it:
 
-1. plays `claude-pling.wav` (an async, non-blocking play), and
+1. plays `pling.wav` (an async, non-blocking play), and
 2. calls the Win32 `FlashWindowEx` API with `FLASHW_ALL | FLASHW_TIMERNOFG` — the
    caption and taskbar button flash until you bring that window to the foreground.
 
@@ -33,7 +34,7 @@ watcher starts does not pling.
 
 ## The sound
 
-`claude-pling.wav` is **generated, not recorded** — so it carries no copyright and is
+`pling.wav` is **generated, not recorded** — so it carries no copyright and is
 unlike any stock system sound. It encodes the digits **1337** ("leet") as a short,
 legato motif using **FM synthesis** (an inharmonic, bell-like timbre) over a
 deliberately **non-tempered** scale (each digit `d` maps to `220 · 2^(d/5)` Hz).
@@ -63,7 +64,7 @@ Clone the repo, then:
 **With a console window (see live log):**
 
 ```powershell
-pwsh -File claude-notify.ps1
+pwsh -File prompt-pling.ps1
 ```
 
 **Hidden (no console window):** double-click `start-hidden.vbs`.
@@ -80,12 +81,12 @@ log in.
 
 | File | Purpose |
 |---|---|
-| `claude-notify.ps1` | the watcher (polls mintty titles, plings + flashes) |
-| `claude-pling.wav` | the generated 1337 notification sound |
-| `make-pling.ps1` | regenerates `claude-pling.wav` (FM synth, fully algorithmic) |
+| `prompt-pling.ps1` | the watcher (polls mintty titles, plings + flashes) |
+| `pling.wav` | the generated 1337 notification sound |
+| `make-pling.ps1` | regenerates `pling.wav` (FM synth, fully algorithmic) |
 | `start-hidden.vbs` | launches the watcher with no console window |
 
-A `claude-notify.log` is written next to the script (git-ignored) recording every
+A `prompt-pling.log` is written next to the script (git-ignored) recording every
 start and every pling — handy for confirming it's alive.
 
 ## Notes & limitations

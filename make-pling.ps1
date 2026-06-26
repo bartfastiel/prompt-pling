@@ -1,11 +1,11 @@
-# Final claude-notify sound: "1337" as a short, legato, soft inharmonic FM motif.
+# prompt-pling sound: "1337" as a short, legato, soft inharmonic FM motif.
 # Microtonal digit map f(d)=220*2^(d/5); FM ratio sqrt(2) (variant A).
-# Shorter + quieter per Daniel's tuning. Purely algorithmic => no copyright.
-# Re-run this to regenerate claude-pling.wav.
+# Short + quiet. Purely algorithmic => no copyright.
+# Re-run this to regenerate pling.wav.
 
 $sr = 44100
 $root = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
-$OUT = Join-Path $root 'claude-pling.wav'
+$OUT = Join-Path $root 'pling.wav'
 
 function FreqForDigit([int]$d){ return 220.0 * [math]::Pow(2.0, $d/5.0) }
 

@@ -1,10 +1,10 @@
-' Starts claude-notify.ps1 with no visible console window.
+' Starts prompt-pling.ps1 with no visible console window.
 ' Double-click this file, or drop a shortcut to it in shell:startup to autostart at logon.
 ' Resolves its own folder, so it works wherever the repo is cloned.
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh  = CreateObject("WScript.Shell")
 here = fso.GetParentFolderName(WScript.ScriptFullName)
-script = here & "\claude-notify.ps1"
+script = here & "\prompt-pling.ps1"
 
 exe = "powershell.exe"
 On Error Resume Next
